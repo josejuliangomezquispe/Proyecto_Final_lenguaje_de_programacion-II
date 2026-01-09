@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+	integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<title>Insert title here</title>
+<style>
+
+
+	footer {
+		background-color: black;
+		color: white;
+		padding: 10px;
+		text-align: right;
+		position: fixed;
+		bottom: 0;
+		width: 100%;
+	}
+
+	.enlace-social {
+		margin-left: 10px;
+		color: white;
+		text-decoration: none;
+	}
+</style>
+</head>
+<body>
+	<nav class="navbar navbar-expand-lg bg-dark border-bottom border-body" data-bs-theme="dark">
+		<div class="container-fluid">
+			<a class="navbar-brand" href="#">Tienda de Ropa</a>
+			
+			<a style="float: right" href="/InicioJefeGeneral" class="btn btn-dark">Regresar al menú</a><hr>
+		</div>
+	</nav>
+
+	<div class="container">
+		<table class="table">
+			
+			<div class="d-flex justify-content-between align-items-center">
+				<h2 class="display-6">Administracion de trabajadores</h2>
+				<div class="ml-3">
+					<a href="/createTratra"><button class="btn btn-primary">Registrar</button></a>
+					<a href="/reporteTra" target="_blank" class="btn btn-primary">Reporte PDF</a>
+				</div>
+			</div>
+			
+			<thead class="table-dark">
+				<tr>
+					<th scope="col">Codigo</th>
+					<th scope="col">Nombre</th>
+					<th scope="col">Apellido</th>
+					<th scope="col">Cargo</th>
+					<th scope="col">Login</th>
+					<th scope="col">Contraseña</th>
+					<th scope="col">Acciones</th>
+					<th> </th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="t : ${lstTrabajador}">
+					<th scope="row" th:text="${t.cod_tra}">1</th>
+					<td scope="row" th:text="${t.nom_tra}">xx</td>
+					<td scope="row" th:text="${t.ape_tra}">xx</td>
+					<td scope="row" th:text="${t.obTrabajador.nom_pos_tra}">xx</td>
+					<td scope="row" th:text="${t.login}">xx</td>
+					<td scope="row" th:text="${t.password}">xx</td>
+					<td ><a th:href="@{/editTra/}+${t.cod_tra}" class="btn btn-secondary">Editar</a>
+						</a></td>
+					<td><a th:href="@{/deleteTra/}+${t.cod_tra}" class="btn btn-danger">Eliminar</a>
+						</a></td>
+						
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<br><br>
+	<footer>
+		<a href="https://twitter.com/" target="_blank" class="enlace-social"><i class="fab fa-twitter"></i></a>
+		<a href="https://www.youtube.com/" target="_blank" class="enlace-social"><i class="fab fa-youtube"></i></a>
+		<a href="https://www.facebook.com/" target="_blank" class="enlace-social"><i class="fab fa-facebook"></i></a>
+	</footer>
+	<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</body>
+</html>

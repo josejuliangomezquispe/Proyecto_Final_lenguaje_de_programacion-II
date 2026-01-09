@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>Insert title here</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+		integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+</head>
+
+<body>
+	<nav class="navbar navbar-expand-lg bg-dark border-bottom border-body" data-bs-theme="dark">
+  		<div class="container-fluid">
+			<a class="navbar-brand" href="#">Tienda de Ropa</a>
+    
+    		<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+			     <li class="nav-item">
+			      <a class="nav-link" href="/ConsultarProductos">Productos</a>
+			    </li>
+			    <li class="nav-item">
+			      <a class="nav-link" href="/ConsultarTrabajadores">Trabajadores</a>
+			    </li>
+			    <li class="nav-item">
+			      <a class="nav-link" href="/ConsultarClientes">Clientes</a>
+			    </li>
+			</ul>
+			
+			<a href="/InicioJefeGeneral" class="btn btn-dark">Regresar al menú</a><hr>
+  		</div>
+	</nav>
+
+	<br>
+	<div class="container">
+		<form action="/BuscarCliente" method="get">
+			<div class="row align-items-center">
+				<div class="col-auto">
+					<label for="codigo" class="col-form-label">Código:</label>
+				</div>
+				<div class="col-auto">
+					<input type="text" class="form-control" id="codigo" name="cod_cli">
+				</div>
+				
+				<div class="col-auto">
+					<button type="submit" name="btnOpcion" value="bus" class="btn btn-primary">Buscar</button>
+					<!--<a href="/filtros" target="_blank" class="btn btn-primary">Filtro</a>-->
+					<button type="submit" name="btnOpcion" value="fil" class="btn btn-primary">Ficha cliente</button>
+				</div>
+			</div>
+		</form>
+	</div>
+	<br>
+	<div class="container">
+		<table class="table">
+			<div class="d-flex justify-content-between align-items-center">
+				<h2 class="display-6">Administracion de clientes</h2>
+				<div class="ml-3">
+					<a class="btn btn-primary btn-lg btn-sm active"  role="button" data-bs-target="#AgregarCliente" aria-pressed="true" data-bs-toggle="modal">Agregar cliente
+						<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+							class="bi bi-plus-circle" viewBox="0 0 16 16">
+							<path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+							<path
+								d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
+						</svg>
+					</a>
+				</div>
+			</div>
+			<thead class="table-dark">
+				<tr>
+					<th scope="col">ID</th>
+					<th scope="col">Nombre</th>
+					<th scope="col">Apellido paterno</th>
+					<th scope="col">Apellido materno</th>
+					<th scope="col">Edad</th>
+					<th scope="col">Tipo cliente</th>
+					<th scope="col">Acciones</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="c : ${lstCliente}">
+					<th scope="row" th:text="${c.cod_cli}"></th>
+					<td scope="row" th:text="${c.nom_cli}">xx</td>
+					<td scope="row" th:text="${c.ape_pat_cli}">xx</td>
+					<td scope="row" th:text="${c.ape_mat_cli}">xx</td>
+					<td scope="row" th:text="${c.edad_cli}">xx</td>
+					<td th:text="${c.objTipoCliente.nom_tip_cli}">xx</td>
+					<td>
+						<a class="btn btn-secondary btn-sm active btn-editar" role="button" aria-pressed="true"
+							data-bs-toggle="modal" th:data-id="${c.cod_cli}" data-bs-target="#EditarCliente">
+							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+								class="bi bi-arrow-repeat" viewBox="0 0 16 16">
+								<path
+									d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41zm-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9z" />
+								<path fill-rule="evenodd"
+									d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5.002 5.002 0 0 0 8 3zM3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9H3.1z" />
+							</svg>
+						</a>
+						<a class="btn btn-danger btn-sm active btn-eliminar" role="button" aria-pressed="true" data-bs-toggle="modal"
+							th:data-id="${c.cod_cli}" data-bs-target="#eliminarModal"><svg
+								xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+								class="bi bi-trash3" viewBox="0 0 16 16">
+								<path
+									d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5ZM11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H2.506a.58.58 0 0 0-.01 0H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1h-.995a.59.59 0 0 0-.01 0H11Zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5h9.916Zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47ZM8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5Z" />
+							</svg>
+						</a>
+					</td>
+
+				</tr>
+			</tbody>
+		</table>
+		<br>
+	</div>
+	<div class="container py-4">
+		<div class="modal" id="AgregarCliente" data-bs-backdrop="static">
+			<div class="modal-dialog">
+				<div class="modal-content">
+
+					<div class="modal-header">
+						<h5 class="modal-title">Agregar Cliente</h5>
+						<button class="btn-close" data-bs-dismiss="modal"></button>
+					</div>
+
+					<div class="modal-body">
+						<form id="modalAgregar" class="row g-3" action="/AgregarCliente" method="post"
+							th:object="${cliente}">
+							<div class="col-12">
+								<label for="inputCodigo" class="form-label">Codigo</label>
+								<input type="text" class="form-control" id="inputCodigo" th:field="*{cod_cli}">
+							</div>
+							<div class="col-12">
+								<label for="inputNombre" class="form-label">Nombre</label>
+								<input type="text" class="form-control" id="inputNombre" th:field="*{nom_cli}">
+							</div>
+							<div class="col-md-6">
+								<label for="inputApePaterno" class="form-label">Apellido Paterno</label>
+								<input type="text" class="form-control" id="inputApePaterno" th:field="*{ape_pat_cli}">
+							</div>
+							<div class="col-md-6">
+								<label for="inputApeMaterno" class="form-label">Apellido Materno</label>
+								<input type="text" class="form-control" id="inputApeMaterno" th:field="*{ape_mat_cli}">
+							</div>
+
+							<div class="col-md-6">
+								<label for="inputEdad" class="form-label">Edad</label>
+								<input type="text" class="form-control" id="inputEdad" th:field="*{edad_cli}">
+							</div>
+							<div class="col-md-6">
+								<label for="inputState" class="form-label">Tipo Cliente</label>
+								<select class="form-control" id="inputTipoCliente" name="tipoCliente"
+									th:field="*{cod_tip_cli}">
+									<option value="-1">Selecciona...</option>
+									<option th:each="c : ${lstTipoCliente}" th:value="${c.cod_tip_cli}"
+										th:text="${c.nom_tip_cli}">
+									</option>
+								</select>
+							</div>
+						</form>
+						
+					</div>
+					<div class="modal-footer">
+							<button id="btn-agregar-cliente" class="btn btn-success">Guardar</button>
+							<button class="btn btn-primary" data-bs-dismiss="modal">Cancelar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="container py-4">
+		<div class="modal" id="EditarCliente" data-bs-backdrop="static">
+			<div class="modal-dialog">
+				<div class="modal-content">
+
+					<div class="modal-header">
+						<h5 class="modal-title">Editar Cliente</h5>
+						<button class="btn-close" data-bs-dismiss="modal"></button>
+					</div>
+
+					<div class="modal-body">
+						<form id="modalEditar" class="row g-3" action="/AgregarCliente" method="post"
+							th:object="${cliente}">
+							<div class="col-12">
+								<label for="inputCodigo" class="form-label">Codigo</label>
+								<input type="text" class="form-control" id="inputCodigo" th:field="*{cod_cli}" readonly>
+							</div>
+							<div class="col-12">
+								<label for="inputNombre" class="form-label">Nombre</label>
+								<input type="text" class="form-control" id="inputNombre" th:field="*{nom_cli}">
+							</div>
+							<div class="col-md-6">
+								<label for="inputApePaterno" class="form-label">Apellido Paterno</label>
+								<input type="text" class="form-control" id="inputApePaterno" th:field="*{ape_pat_cli}">
+							</div>
+							<div class="col-md-6">
+								<label for="inputApeMaterno" class="form-label">Apellido Materno</label>
+								<input type="text" class="form-control" id="inputApeMaterno" th:field="*{ape_mat_cli}">
+							</div>
+
+							<div class="col-md-6">
+								<label for="inputEdad" class="form-label">Edad</label>
+								<input type="text" class="form-control" id="inputEdad" th:field="*{edad_cli}">
+							</div>
+							<div class="col-md-6">
+								<label for="inputState" class="form-label">Tipo Cliente</label>
+								<select class="form-control" id="inputTipoCliente" name="tipoCliente"
+									th:field="*{cod_tip_cli}">
+									<option value="-1">Selecciona...</option>
+									<option th:each="c : ${lstTipoCliente}" th:value="${c.cod_tip_cli}"
+										th:text="${c.nom_tip_cli}">
+									</option>
+								</select>
+							</div>
+						</form>
+						
+					</div>
+					<div class="modal-footer">
+							<button id="btn-editar-cliente" class="btn btn-success">Guardar</button>
+							<button class="btn btn-primary" data-bs-dismiss="modal">Cancelar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div>
+		<div class="modal" id="eliminarModal" data-bs-backdrop="static">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<form id="modalEliminar" action="/EliminarCliente" method="post"
+							th:object="${cliente}">
+							<input type="hidden" class="form-control" id="inputCodigo" th:field="*{cod_cli}">
+						<div class="modal-header">
+							<h1 class="modal-title fs-5" id="exampleModalLabel">Eliminar cliente</h1>
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+						</div>
+						<div class="modal-body">
+							<p>¿Seguro desea eliminar a este cliente?</p>
+						</div>
+						<div class="modal-footer">
+							<button type="submit" id="btn-eliminar-cliente" class="btn btn-danger">Eliminar</button>
+							<button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cancelar</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+		crossorigin="anonymous"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+	<script>
+		$(document).ready(function () {
+			$(".btn-editar").on("click", function (e) {
+				$.get("/EditarCliente/" + $(this).data("id"), function (cliente, status) {
+					$('#modalEditar #inputCodigo').val(cliente.cod_cli);
+					$('#modalEditar  #inputNombre').val(cliente.nom_cli);
+					$('#modalEditar  #inputApePaterno').val(cliente.ape_pat_cli);
+					$('#modalEditar  #inputApeMaterno').val(cliente.ape_mat_cli);
+					$('#modalEditar  #inputEdad').val(cliente.edad_cli);
+					$('#modalEditar  #inputTipoCliente').val(cliente.objTipoCliente.cod_tip_cli);
+				})
+			})
+			
+			$(".btn-eliminar").on("click", function (e) {
+				$('#modalEliminar #inputCodigo').val($(this).data("id"));
+			})
+
+			$("#btn-editar-cliente").on("click", function (e) {
+				e.preventDefault();
+				$("#modalEditar").submit();
+			})
+			
+			$("#btn-agregar-cliente").on("click", function (e) {
+				e.preventDefault();
+				$("#modalAgregar").submit();
+			})
+			
+			$("#btn-eliminar-cliente").on("click", function (e) {
+				e.preventDefault();
+				$("#modalEliminar").submit();
+			})
+		})
+	</script>
+</body>
+
+</html>

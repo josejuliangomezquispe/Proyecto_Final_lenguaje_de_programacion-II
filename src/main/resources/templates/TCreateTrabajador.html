@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css">
+<title>Insert title here</title>
+</head>
+<body>
+	<div class="col-6 col-sm-4">
+		<h1>Registrar Trabajador</h1>
+		<form action="/grabTratra" method="post" th:object="${trabajador}">
+
+			<div class="form-group">
+				<label for="inputCod">Código</label>
+				<input type="text" th:field="*{cod_tra}" 
+				class="form-control" id="inputCod" placeholder="Código">
+			</div>
+			<div class="form-group">
+				<label for="inputNom">Nombre</label>
+				<input type="text" th:field="*{nom_tra}" 
+				class="form-control" id="inputNom" placeholder="Nombre">
+			</div>
+			<div class="form-group">
+				<label for="inputApe">Apellido</label>
+				<input type="text" th:field="*{ape_tra}" 
+				class="form-control" id="inputApe" placeholder="Apellido">
+			</div>
+			<div class="form-row">
+				<div class="form-group col-md-4">
+					<label for="inputCar">Cargo</label>
+					<select id="inputCar" class="form-control" th:field="*{posicion}" >
+						<option value="-1">Seleccione...</option>
+						<option th:each="t : ${lstTipoTr}" 
+						th:value="${t.posicion}" th:text="${t.nom_pos_tra}">...</option>
+					</select>
+				</div>
+			</div>
+			<div class="form-group">
+				<label for="inputLog">Login</label>
+				<input type="text" th:field="*{login}" 
+				class="form-control" id="inputLog" placeholder="Correo">
+			</div>
+			<div class="form-group">
+				<label for="inputCon">Contraseña</label>
+				<input type="text" th:field="*{password}" 
+				class="form-control" id="inputCon" placeholder="Contraseña">
+			</div>
+
+			<button type="submit" class="btn btn-primary">Registrar</button>
+			<a href="/ConsultarTrabajadores" class="btn btn-primary">Regresar</a>
+		</form>
+		<br>
+		<div th:text="${mensaje}" th:class="${cssmensaje}" role="alert"></div>
+	</div>
+</body>
+</html>
